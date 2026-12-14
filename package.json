@@ -1,0 +1,21 @@
+{
+  "name": "cognifyz-task-7-weather-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive weather and AI ideas demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0"
+  }
+}

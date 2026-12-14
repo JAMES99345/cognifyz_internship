@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="A live weather and AI activity ideas demo powered by Open-Meteo and OpenAI.">
+    <title>Skyline Weather | Cognifyz Task 7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main class="login-shell" id="login-screen">
+      <a class="brand login-brand" href="/" aria-label="Skyline Weather home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+      <section class="login-layout" aria-labelledby="login-title">
+        <div class="login-story">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE CLARITY</p>
+          <h1>Forecasts for<br><span>what’s next.</span></h1>
+          <p class="hero-intro">Your weather outlook and fresh ideas, all in one calm place. Step into the Skyline demo and explore anywhere in the world.</p>
+          <div class="login-weather-art" aria-hidden="true"><span class="sun-halo"></span><span class="sun-core"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✦</span></div>
+          <div class="login-story-note"><span class="online-dot"></span> Live forecast data · Worldwide locations</div>
+        </div>
+        <section class="login-card">
+          <p class="eyebrow">WELCOME TO SKYLINE</p>
+          <h2 id="login-title">Sign in to explore</h2>
+          <p class="login-subtitle">This demo sign-in is just for the experience. No account is created.</p>
+          <form id="demo-login-form" class="login-form">
+            <label for="demo-email">Email address</label>
+            <input id="demo-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <label for="demo-password">Password</label>
+            <input id="demo-password" name="password" type="password" placeholder="Enter any password" autocomplete="off" required>
+            <button class="button button-primary login-submit" type="submit">Sign in to demo <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="demo-disclaimer"><span aria-hidden="true">ⓘ</span> Demo only. Your entries are not checked, stored, or sent anywhere.</p>
+          <button class="login-continue" id="continue-demo" type="button">Continue without signing in</button>
+        </section>
+      </section>
+      <footer class="login-footer"><span>COGNIFYZ INTERNSHIP</span><span>Weather data by Open-Meteo</span></footer>
+    </main>
+    <div id="dashboard-screen" hidden>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Cognifyz home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+      <div class="account-area"><span class="account-state"><span class="online-dot"></span> Demo session</span><button class="button button-quiet" id="exit-demo" type="button">Sign out</button></div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> LIVE WEATHER + AI IDEAS</p>
+          <h1>Your day,<br>in <span>clear skies.</span></h1>
+          <p class="hero-intro">A calm, detailed forecast for wherever you’re headed. Explore current conditions, a five-day outlook, and thoughtful activity ideas—all in this interactive demo.</p>
+          <div class="hero-points">
+            <span><i aria-hidden="true">01</i> No account needed</span>
+            <span><i aria-hidden="true">02</i> Live weather data</span>
+            <span><i aria-hidden="true">03</i> Rate-aware API</span>
+          </div>
+        </div>
+        <aside class="hero-panel weather-hero" aria-label="Weather integration status">
+          <div class="weather-art" aria-hidden="true"><span class="sun-halo"></span><span class="sun-core"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✦</span></div>
+          <div class="panel-caption"><span>WEATHER DATA</span><strong><span class="online-dot"></span> Open-Meteo Forecast API</strong></div>
+          <div class="panel-caption"><span>DEMO MODE</span><strong>Ready to explore</strong></div>
+        </aside>
+      </section>
+
+      <section class="content-panel" aria-labelledby="weather-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR WEATHER SNAPSHOT</p><h2 id="weather-title">Weather outlook</h2><p class="panel-subtitle">Live weather for any city. No account required.</p></div>
+          <span class="secure-pill"><span class="secure-dot"></span> Public demo</span>
+        </div>
+        <form class="search-form" id="weather-form">
+          <label for="city-input">Search locations worldwide</label>
+          <div class="search-controls">
+            <div class="location-picker">
+              <div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="city-input" name="city" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="location-suggestions" minlength="2" maxlength="80" value="Tokyo" placeholder="Type any city or place…" autocomplete="off" required><button class="clear-search" id="clear-city" type="button" aria-label="Clear location" hidden>×</button></div>
+              <div class="location-suggestions" id="location-suggestions" role="listbox" aria-label="Matching locations" hidden></div>
+            </div>
+            <button class="button button-primary search-button" id="weather-button" type="submit">Get forecast <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="suggestions" aria-label="Popular places">
+            <span>Popular</span>
+            <button type="button" data-city="Tokyo">Tokyo</button>
+            <button type="button" data-city="London">London</button>
+            <button type="button" data-city="New York">New York</button>
+            <button type="button" data-city="Mumbai">Mumbai</button>
+          </div>
+          <div class="search-meta"><span id="weather-hint">Forecasts are provided by Open-Meteo</span><span id="last-updated" aria-live="polite"></span></div>
+        </form>
+        <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+        <section class="weather-results" id="weather-results" aria-label="Weather forecast" aria-live="polite"></section>
+      </section>
+      <footer class="page-footer"><span>COGNIFYZ INTERNSHIP</span><span>Open-Meteo • Groq • Rate-limited demo APIs</span></footer>
+    </main>
+    </div>
+    <noscript><p class="noscript">This weather dashboard needs JavaScript enabled.</p></noscript>
+  </body>
+</html>
